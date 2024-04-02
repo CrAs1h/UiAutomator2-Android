@@ -1,0 +1,9 @@
+/logs
+/report
+.idea
+.pytest_cache
+venv
+.gitee
+__pycache__
+archived_reports
+latest_log
