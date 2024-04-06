@@ -2,5 +2,9 @@ project_name: Selenium-web
 env: test
 tester_name: tester
 excel_report: false
-url: https://www.superex.bike
-token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbktleSI6InVzZXI6and0OnBjOjIwMjIwOTU3Iiwic2FsdCI6ImJjZTY4NWUyMzVmNzRjOTE4N2U1MGZiM18xOTIuMTY4LjY2LjE2MyIsImxvZ2luVHlwZSI6InBjIiwic2Vzc2lvbklkIjoic2hpcm86c2Vzc2lvbjpwYzo2NThhNTc2MS0xNmM2LTQwYTctYmIzYS01NzVjMjkyMGE5NTciLCJ1c2VyTmFtZSI6InRlc3RfZW5naW5lXzAwMDFAZ21haWwuY29tIiwiZXhwIjoxNzEwNzQ3MTk0LCJ1c2VySWQiOjIwMjIwOTU3fQ.z84MGgcGIniGchwRMKEaN6E4WpIPy698KVfwnts-_v0
+package: com.superex.ex
+devices:
+#  mumu 模拟器
+#  - 127.0.0.1:7555
+#  我的红米NOTE 5
+  - 9p8p6979yxrwojlr

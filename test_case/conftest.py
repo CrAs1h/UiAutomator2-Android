@@ -1,0 +1,48 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+# @Author: linlvfei2008@126.com
+# @Date: 2024/4/2  15:48
+# @Describe:
+
+import pytest
+
+from common.driver import MyDriver
+from page.page_index import PageIndex
+from common.report_add_img import add_img_2_report
+
+
+# 所有测试用例用一个driver
+@pytest.fixture(scope='session')
+def d():
+    global d
+    d = MyDriver().get_driver()
+    # 关闭广告弹窗
+    if PageIndex().index_ad_close(d).exists():
+        PageIndex().index_ad_close(d).click()
+    return d
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_runtest_makereport(item, call):
+    # 获取钩子方法的调用结果
+    out = yield
+    # 从钩子方法的调用结果中获取测试报告
+    report = out.get_result()
+    report.description = str(item.function.__doc__)
+
+    if report.when == "call":
+        if report.failed:
+            pass
+            # 失败了就截图
+            # add_img_2_report(get_driver, "失败截图", need_sleep=False)
+            # 更新失败用例个数
+            # Process().update_fail()
+            # 增加失败用例名称
+            # Process().insert_into_fail_testcase_names(report.description)
+        elif report.passed:
+            pass
+        # 更新成功用例个数
+        # Process().update_success()
+        else:
+            pass
+        # process = Process().get_process()

@@ -6,7 +6,7 @@ from demjson import encode
 from json import loads
 from json.decoder import JSONDecodeError
 
-from common.logging.log_control import INFO, ERROR
+from common.log.log_control import INFO, ERROR
 
 """
 日志装饰器，控制程序日志输入，默认为 True

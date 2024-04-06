@@ -4,7 +4,7 @@ import traceback
 import pytest
 
 from common.allure.allure_report_data import AllureFileClean
-from common.logging.log_control import INFO
+from common.log.log_control import INFO
 from common.allure.error_case_excel import ErrorCaseExcel
 from config import config
 

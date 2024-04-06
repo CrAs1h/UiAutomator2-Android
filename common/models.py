@@ -20,12 +20,12 @@ class TestMetrics:
 
 
 class Config(BaseModel):
-    url: Text
     project_name: Text
     env: Text
     tester_name: Text
     excel_report: bool
-    token: Text
+    devices: list
+    package: Text
 
 
 if __name__ == '__main__':

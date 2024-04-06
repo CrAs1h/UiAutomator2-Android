@@ -1,10 +1,12 @@
-# Selenium Web
+# Ui Automator2 Android
 
 ---
 ## 框架介绍
 
 ```text
 基于Pytest + allure + seleniumBase的WEB UI自动化测试脚本
+
+appinspector
 ```
 ## 运行环境
 
@@ -24,7 +26,7 @@
 
 1. Linux系统安装虚拟环境  `pip install virtualenv`
 2. Windows安装虚拟环境  `pip install virtualenvwrapper-win`
-3. 创建虚拟环境  `mkvirtualenv selenium_web`
+3. 创建虚拟环境  `mkvirtualenv uiautomator2-android`
 4. Pycharm配置应用虚拟环境  `c:\user\[User]\Envs\selenium_web\Script\python.exe`
 5. 重启Pycharm 或 在Pycharm Terminal 中  `workon test_engine`  进入虚拟环境
 6. 服务器使用 `source` 进入虚拟环境
@@ -61,6 +63,10 @@
 ├── pytest.ini                              // PYTEST配置文件
 └── run.py                                  // 运行入口  
 ```
-
+## 模拟器常用
+```shell
+# 链接MUMU模拟器
+adb connect 127.0.0.1:7555
+```
 ## 参考文献及项目
 * [seleniumbase](https://seleniumbase.io/)

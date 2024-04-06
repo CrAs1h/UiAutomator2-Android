@@ -2,45 +2,45 @@
 # Time:     2024/1/8 17:04
 # Author:   Otter.Lin
 # Describe:
-from selenium import webdriver
-from seleniumbase import BaseCase
+from time import sleep
 
+import uiautomator2 as u2
+
+from common.log.log_decorator import INFO
 from config import config
 
 
-class MyDriver(BaseCase):
-    def get_new_driver(self, *args, **kwargs):
+class MyDriver:
+    @staticmethod
+    def get_driver():
         """
-        重写 BaseCase
-        This method overrides get_new_driver() from BaseCase.
-        :param args:
-        :param kwargs:
+        驱动程序
         :return:
         """
-        options = webdriver.ChromeOptions()
-        options.add_argument("--disable-notifications")
-        options.add_argument("--ignore-certificate-errors")
-        # 允许忽略localhost上的TLS/SSL错误
-        options.add_argument("--allow-insecure-localhost")
-        # 无图形界面
-        # options.add_argument("--headless")
-        options.add_argument('--no-sandbox')  # 解决DevToolsActivePort文件不存在的报错
-        options.add_argument("--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36")
+        # 连接设备
+        driver = u2.connect(config.devices[0])
+        INFO.logger.info(driver.info)
+        # driver.debug = True
+        # 修改延迟为操作前延迟1S 操作后延迟1
+        driver.settings['operation_delay'] = (0, 0)
+        # 修改默认等待
+        driver.settings['wait_timeout'] = 5
+        # 获取设备当前信息
+        driver_info = driver.info
+        # 如果当前是息屏状态需要启动屏幕
+        if not driver_info['screenOn']:
+            # 点亮屏幕
+            driver.screen_on()
+            # 向上滑动 解锁
+            driver.swipe_ext('up')
 
-        options.add_experimental_option(
-            "excludeSwitches", ["enable-automation", "enable-logging"],
-        )
-        prefs = {
-            "credentials_enable_service": False,
-            "profile.password_manager_enabled": False,
-        }
-        options.add_experimental_option("prefs", prefs)
-        driver = webdriver.Chrome(options=options)
-        # 设置窗口大小，设置为1920*1080
-        # driver.set_window_rect(0, 0, 1980, 1080)
-        # 窗口最大化
-        driver.maximize_window()
-        # 设置TOKEN
-        # driver.add_cookie(cookie_dict = {'name' : 'token', 'value' : config.token})
+        # 解锁 上滑解锁
+        # 启动APP
+        driver.app_start(config.package, use_monkey=True)
+        # 第一次启动等待 2 秒，可能有广告弹出
+        sleep(2)
         return driver
+
+
+if __name__ == '__main__':
+    MyDriver().get_driver()
