@@ -4,9 +4,7 @@
 ## 框架介绍
 
 ```text
-基于Pytest + allure + seleniumBase的WEB UI自动化测试脚本
-
-appinspector
+基于Pytest + allure + uiautomator2
 ```
 ## 运行环境
 
@@ -67,6 +65,8 @@ appinspector
 ```shell
 # 链接MUMU模拟器
 adb connect 127.0.0.1:7555
+# 启动UI调试工具
+appinspector
 ```
 ## 参考文献及项目
 * [seleniumbase](https://seleniumbase.io/)

@@ -5,6 +5,8 @@ excel_report: false
 package: com.superex.ex
 devices:
 #  mumu 模拟器
-#  - 127.0.0.1:7555
+  - 127.0.0.1:7555
 #  我的红米NOTE 5
-  - 9p8p6979yxrwojlr
+#  - 9p8p6979yxrwojlr
+# 公司的华为
+#  - NAB0220C17010773

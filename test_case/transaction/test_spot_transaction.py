@@ -41,6 +41,8 @@ class TestTransactionSpot:
             PageTransactionSpot().input_turnover(d).clear_text()
             PageTransactionSpot().input_turnover(d).send_keys(self.number)
         with allure.step('买入按钮'):
+            # todo 去登录的情况没有写
             PageTransactionSpot().btn_buy(d).click()
         with allure.step('获取Toast内容'):
             toast_text = d.toast.get_message(wait_timeout=5)
+            print(toast_text)

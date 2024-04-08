@@ -3,7 +3,6 @@
 # @Author: linlvfei2008@126.com
 # @Date: 2024/4/2  15:48
 # @Describe:
-
 import pytest
 
 from common.driver import MyDriver
@@ -16,7 +15,7 @@ from common.report_add_img import add_img_2_report
 def d():
     global d
     d = MyDriver().get_driver()
-    # 关闭广告弹窗
+    # 关闭首页广告弹窗
     if PageIndex().index_ad_close(d).exists():
         PageIndex().index_ad_close(d).click()
     return d

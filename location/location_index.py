@@ -8,22 +8,23 @@ from enum import Enum
 
 class LocationIndex(Enum):
     # 底部导航 - 首页
-    TAB_BAR_INDEX = '首頁'
+    tab_bar_index = '首頁'
     # 底部导航 - 行情
-    TAB_BAR_MARKET = '行情'
+    tab_bar_market = '行情'
     # 底部导航 - 交易
-    TAB_BAR_TRANSACTION = '交易'
+    tab_bar_transaction = '交易'
     # 底部导航 - 交易 - 现货
-    TAB_BAR_TRANSACTION_SPOT = 'com.superex.ex:id/tvSpot'
+    tab_bar_transaction_spot = 'com.superex.ex:id/tvSpot'
     # 底部导航 - 交易 - 合约
-    TAB_BAR_TRANSACTION_FUTURES = 'com.superex.ex:id/tvContract'
+    tab_bar_transaction_futures = 'com.superex.ex:id/tvContract'
+    # 底部导航 - 选择合约现货的弹窗
+    tab_bar_trading_dialog = 'com.superex.ex:id/clTradeDialog'
     # 底部导航 - 金融
-    TAB_BAR_FINANCE = '金融'
+    tab_bar_finance = '金融'
     # 底部导航 - 资产
-    TAB_BAR_ASSETS = '資産'
+    tab_bar_assets = '資産'
 
     # 广告弹窗 - 内容
-    INDEX_AD_CONTENT = 'com.superex.ex:id/ivImg'
+    index_ad_content = 'com.superex.ex:id/ivImg'
     # 广告弹窗 - 关闭按钮
-    INDEX_AD_CLOSE = 'com.superex.ex:id/ivClose'
-
+    index_ad_close = 'com.superex.ex:id/ivClose'

@@ -7,58 +7,65 @@ import allure
 from location.transaction.location_transaction_spot import LocationTransactionSpot
 from common.object_map import ObjectMap
 
-from config import config
-
 
 class PageTransactionSpot(ObjectMap):
 
     @staticmethod
     def switch_trading_pair(d):
-        return d(resourceId=LocationTransactionSpot.SWITCH_TRADING_PAIR.value)
+        return d(resourceId=LocationTransactionSpot.switch_trading_pair.value)
 
     @staticmethod
     def input_search_pairs(d):
         # 行情的搜索框
-        return d(resourceId=LocationTransactionSpot.INPUT_SEARCH_PAIRS.value)
+        return d(resourceId=LocationTransactionSpot.input_search_pairs.value)
+
+    @staticmethod
+    def market_symbol(d, text=''):
+        """
+        行情的币对
+        :param d
+        :param text:交易对名称
+        """
+        return d(resourceId=LocationTransactionSpot.market_symbol.value, text=text)
 
     @staticmethod
     def tab_buy(d):
-        return d(resourceId=LocationTransactionSpot.TAB_BUY.value)
+        return d(resourceId=LocationTransactionSpot.tab_buy.value)
 
     @staticmethod
     def tab_sell(d):
-        return d(resourceId=LocationTransactionSpot.TAB_SELL.value)
+        return d(resourceId=LocationTransactionSpot.tab_sell.value)
 
     @staticmethod
     def order_method_option_open(d):
-        return d(resourceId=LocationTransactionSpot.ORDER_METHOD_OPTION_OPEN.value)
+        return d(resourceId=LocationTransactionSpot.order_method_option_open.value)
 
     @staticmethod
     def order_method_option_limit(d):
-        return d(resourceId=LocationTransactionSpot.ORDER_METHOD_OPTION_LIMIT.value[0],
-                 text=LocationTransactionSpot.ORDER_METHOD_OPTION_LIMIT.value[1])
+        return d(resourceId=LocationTransactionSpot.order_method_option_limit.value[0],
+                 text=LocationTransactionSpot.order_method_option_limit.value[1])
 
     @staticmethod
     def order_method_option_market_price(d):
-        return d(resourceId=LocationTransactionSpot.ORDER_METHOD_OPTION_MARKET_PRICE.value[0],
-                 text=LocationTransactionSpot.ORDER_METHOD_OPTION_MARKET_PRICE.value[1])
+        return d(resourceId=LocationTransactionSpot.order_method_option_market_price.value[0],
+                 text=LocationTransactionSpot.order_method_option_market_price.value[1])
 
     @staticmethod
     def input_turnover(d):
         # 成交额
-        return d(resourceId=LocationTransactionSpot.INPUT_TURNOVER.value)
+        return d(resourceId=LocationTransactionSpot.input_turnover.value)
 
     @staticmethod
     def btn_buy(d):
         # 买入按钮
-        return d(resourceId=LocationTransactionSpot.BTN_BUY.value[0],
-                 textContains=LocationTransactionSpot.BTN_BUY.value[1])
+        return d(resourceId=LocationTransactionSpot.btn_buy.value[0],
+                 textContains=LocationTransactionSpot.btn_buy.value[1])
 
     @staticmethod
     def btn_sell(d):
         # 卖出按钮
-        return d(resourceId=LocationTransactionSpot.BTN_SELL.value[0],
-                 textContains=LocationTransactionSpot.BTN_SELL.value[1])
+        return d(resourceId=LocationTransactionSpot.btn_sell.value[0],
+                 textContains=LocationTransactionSpot.btn_sell.value[1])
 
 
 class PageTransactionSpotFunction(PageTransactionSpot):
@@ -81,4 +88,4 @@ class PageTransactionSpotFunction(PageTransactionSpot):
         with allure.step("搜索交易对"):
             self.input_search_pairs(d).send_keys(currency)
         with allure.step("点击选择交易对"):
-            d(text=symbol.upper().replace('_', '/')).click()
+            PageTransactionSpot().market_symbol(d, symbol.upper().replace('_', '/')).click()
