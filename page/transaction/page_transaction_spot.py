@@ -6,6 +6,7 @@
 import allure
 from location.transaction.location_transaction_spot import LocationTransactionSpot
 from common.object_map import ObjectMap
+from uiautomator2 import Device
 
 
 class PageTransactionSpot(ObjectMap):
@@ -15,7 +16,7 @@ class PageTransactionSpot(ObjectMap):
         return d(resourceId=LocationTransactionSpot.switch_trading_pair.value)
 
     @staticmethod
-    def input_search_pairs(d):
+    def input_search_pairs(d) -> Device:
         # 行情的搜索框
         return d(resourceId=LocationTransactionSpot.input_search_pairs.value)
 
@@ -79,7 +80,8 @@ class PageTransactionSpotFunction(PageTransactionSpot):
         with allure.step("点击打开交易对列表"):
             self.switch_trading_pair(d).click()
         with allure.step("清空搜索输入框"):
-            PageTransactionSpot().input_search_pairs(d).clear_text()
+            if PageTransactionSpot().input_search_pairs(d).info['text'] != '搜索':
+                PageTransactionSpot().input_search_pairs(d).clear_text()
         # 解析需要选择的交易区和交易对
         trading_area = symbol.split('_')[1]
         currency = symbol.split('_')[0]
@@ -89,3 +91,10 @@ class PageTransactionSpotFunction(PageTransactionSpot):
             self.input_search_pairs(d).send_keys(currency)
         with allure.step("点击选择交易对"):
             PageTransactionSpot().market_symbol(d, symbol.upper().replace('_', '/')).click()
+
+
+if __name__ == '__main__':
+    from common.driver import MyDriver
+
+    d = MyDriver().get_driver()
+    PageTransactionSpotFunction().change_pair(d, 'eth_usdt')

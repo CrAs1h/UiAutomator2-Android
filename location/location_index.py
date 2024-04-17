@@ -12,7 +12,7 @@ class LocationIndex(Enum):
     # 底部导航 - 行情
     tab_bar_market = '行情'
     # 底部导航 - 交易
-    tab_bar_transaction = '交易'
+    tab_bar_transaction = 'com.superex.ex:id/navigation_trade'
     # 底部导航 - 交易 - 现货
     tab_bar_transaction_spot = 'com.superex.ex:id/tvSpot'
     # 底部导航 - 交易 - 合约

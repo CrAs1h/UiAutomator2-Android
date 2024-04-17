@@ -19,7 +19,7 @@ class PageIndex(ObjectMap):
 
     @staticmethod
     def tab_bar_transaction(d):
-        return d(text=LocationIndex.tab_bar_transaction.value)
+        return d(resourceId=LocationIndex.tab_bar_transaction.value)
 
     @staticmethod
     def tab_bar_transaction_spot(d):
@@ -84,3 +84,9 @@ class PageIndexFunction(PageIndex):
         # 跳过合约交易引导功能
         if PageTransactionFutures().futures_trading_bootstrap_skip_button(d).exists():
             PageTransactionFutures().futures_trading_bootstrap_skip_button(d).click()
+
+
+if __name__ == '__main__':
+    from common.driver import MyDriver
+
+    PageIndexFunction().open_spot_main_page(d=MyDriver().get_driver())

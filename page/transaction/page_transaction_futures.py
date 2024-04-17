@@ -92,7 +92,8 @@ class PageTransactionFuturesFunction(PageTransactionFutures):
             with allure.step("点击打开交易对列表"):
                 self.switch_trading_pair(d).click()
         with allure.step("清空搜索输入框"):
-            self.input_search_pairs(d).clear_text()
+            if self.input_search_pairs(d).info['text'] != '搜索':
+                self.input_search_pairs(d).clear_text()
         # 解析需要选择的交易区和交易对
         trading_area = symbol.split('_')[1]
         currency = symbol.split('_')[0]

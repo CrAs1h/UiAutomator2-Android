@@ -7,17 +7,22 @@ import pytest
 
 from common.driver import MyDriver
 from page.page_index import PageIndex
-from common.report_add_img import add_img_2_report
+from page.assets.page_transaction_spot import PageAssets
 
-
+from uiautomator2 import Device
 # 所有测试用例用一个driver
 @pytest.fixture(scope='session')
-def d():
+def d()->Device:
     global d
     d = MyDriver().get_driver()
     # 关闭首页广告弹窗
     if PageIndex().index_ad_close(d).exists():
         PageIndex().index_ad_close(d).click()
+    # 检查登录状态：
+    PageIndex().tab_bar_assets(d).click()
+    if PageAssets().normal_login(d).exists():
+        raise ValueError('请先登录账号！')
+
     return d
 
 
