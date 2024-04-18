@@ -11,3 +11,4 @@ class ObjectMap:
 
     def __init__(self, d:Device):
         self.d = d
+        print(self.d)

@@ -16,11 +16,11 @@ def d()->Device:
     global d
     d = MyDriver().get_driver()
     # 关闭首页广告弹窗
-    if PageIndex().index_ad_close(d).exists():
-        PageIndex().index_ad_close(d).click()
+    if PageIndex(d).index_ad_close(d).exists():
+        PageIndex(d).index_ad_close(d).click()
     # 检查登录状态：
-    PageIndex().tab_bar_assets(d).click()
-    if PageAssets().normal_login(d).exists():
+    PageIndex(d).tab_bar_assets(d).click()
+    if PageAssets(d).normal_login().exists():
         raise ValueError('请先登录账号！')
 
     return d
