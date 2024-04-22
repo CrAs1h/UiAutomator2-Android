@@ -6,6 +6,7 @@ from page.page_index import PageIndexFunction
 
 
 class TestTransactionFutures:
+
     def setup_class(cls):
         cls.symbol = 'eth_usdt'
         # 成交额
