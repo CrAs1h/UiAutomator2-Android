@@ -31,7 +31,7 @@ class MyDriver:
         # driver.app_stop(config.package)
         # driver.debug = True
         # 修改延迟为操作前延迟1S 操作后延迟1
-        driver.settings['operation_delay'] = (0, 0.5)
+        driver.settings['operation_delay'] = (0, 1)
         # 修改默认等待
         driver.settings['wait_timeout'] = 5
         # 获取设备当前信息

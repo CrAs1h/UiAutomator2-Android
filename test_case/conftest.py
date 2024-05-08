@@ -7,20 +7,28 @@ import pytest
 
 from common.driver import MyDriver
 from page.page_index import PageIndex
-from page.assets.page_transaction_spot import PageAssets
-
+from page.assets.page_assets import PageAssets
+from page.assets.page_login import PageLoginFunction
 from uiautomator2 import Device
+
+
 # 所有测试用例用一个driver
 @pytest.fixture(scope='session')
-def d()->Device:
-    global d
+def d() -> Device:
+    # global d
     d = MyDriver().get_driver()
+    # TODO 关闭更新弹窗
+    # if PageIndex(d).update_pop().exists():
+    #     PageIndex(d).update_pop_later().click()
     # 关闭首页广告弹窗
-    if PageIndex(d).index_ad_close(d).exists():
-        PageIndex(d).index_ad_close(d).click()
+    if PageIndex(d).index_ad_close().exists():
+        PageIndex(d).index_ad_close().click()
     # 检查登录状态：
-    PageIndex(d).tab_bar_assets(d).click()
+    PageIndex(d).tab_bar_assets().click()
     if PageAssets(d).normal_login().exists():
+        PageAssets(d).normal_login().click()
+        # 登录
+        PageLoginFunction(d).login()
         raise ValueError('请先登录账号！')
 
     return d

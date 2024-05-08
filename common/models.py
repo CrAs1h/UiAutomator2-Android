@@ -26,6 +26,8 @@ class Config(BaseModel):
     excel_report: bool
     devices: list
     package: Text
+    username: Text
+    password: Text
 
 
 if __name__ == '__main__':

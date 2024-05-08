@@ -19,7 +19,7 @@ class TestTransactionSpot:
         cls.number = 10
 
     def test_spot2(self, d):
-        PageTransactionSpot().btn_buy(d).click()
+        PageTransactionSpot(d).btn_buy().click()
         message = d.toast.get_message()
         print(message)
 
@@ -28,21 +28,21 @@ class TestTransactionSpot:
     @allure.description("现货交易")
     def test_spot(self, d):
         with allure.step("打开现货交易页面"):
-            PageIndexFunction().open_spot_main_page(d)
+            PageIndexFunction(d).open_spot_main_page()
         with allure.step("切换交易对"):
-            PageTransactionSpotFunction().change_pair(d, self.symbol)
+            PageTransactionSpotFunction(d).change_pair(self.symbol)
         with allure.step("点击买入按钮"):
-            PageTransactionSpot().tab_buy(d).click()
+            PageTransactionSpot(d).tab_buy().click()
         with allure.step("选择挂单类型"):
-            PageTransactionSpot().order_method_option_open(d).click()
+            PageTransactionSpot(d).order_method_option_open().click()
         with allure.step('选择市价单'):
-            PageTransactionSpot().order_method_option_market_price(d).click()
+            PageTransactionSpot(d).order_method_option_market_price().click()
         with allure.step('输入成交额'):
-            PageTransactionSpot().input_turnover(d).clear_text()
-            PageTransactionSpot().input_turnover(d).send_keys(self.number)
+            PageTransactionSpot(d).input_turnover().clear_text()
+            PageTransactionSpot(d).input_turnover().send_keys(self.number)
         with allure.step('买入按钮'):
             # todo 去登录的情况没有写
-            PageTransactionSpot().btn_buy(d).click()
+            PageTransactionSpot(d).btn_buy().click()
         with allure.step('获取Toast内容'):
             toast_text = d.toast.get_message(wait_timeout=5)
             print(toast_text)

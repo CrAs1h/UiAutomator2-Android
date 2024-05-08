@@ -28,3 +28,8 @@ class LocationIndex(Enum):
     index_ad_content = 'com.superex.ex:id/ivImg'
     # 广告弹窗 - 关闭按钮
     index_ad_close = 'com.superex.ex:id/ivClose'
+
+    # 更新弹窗 - 内容
+    update_pop = 'android:id/content'
+    # 更新弹窗 - 暂不更新
+    update_pop_later = 'com.superex.ex:id/tvNotNeed'

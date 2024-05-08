@@ -3,103 +3,134 @@
 # @Author: linlvfei2008@126.com
 # @Date: 2024/4/7  15:15
 # @Describe:
+import random
+
 import allure
 from location.transaction.location_transaction_futures import LocationTransactionFutures
 from common.object_map import ObjectMap
+from uiautomator2.exceptions import UiObjectNotFoundError
 
 
 class PageTransactionFutures(ObjectMap):
 
-    @staticmethod
-    def futures_trading_bootstrap_skip_button(d):
+    def futures_trading_bootstrap_skip_button(self):
         # 合约交易引导跳过按钮
-        return d(resourceId=LocationTransactionFutures.futures_trading_bootstrap_skip_button.value)
+        return self.d(resourceId=LocationTransactionFutures.futures_trading_bootstrap_skip_button.value)
 
-    @staticmethod
-    def switch_trading_pair(d):
-        return d(resourceId=LocationTransactionFutures.switch_trading_pair.value)
+    def switch_trading_pair(self):
+        return self.d(resourceId=LocationTransactionFutures.switch_trading_pair.value)
 
-    @staticmethod
-    def input_search_pairs(d):
+    def input_search_pairs(self):
         # 行情的搜索框
-        return d(resourceId=LocationTransactionFutures.input_search_pairs.value)
+        return self.d(resourceId=LocationTransactionFutures.input_search_pairs.value)
 
-    @staticmethod
-    def left_trading_window(d):
+    def left_trading_window(self):
         # 左侧浮动行情窗口
-        return d(resourceId=LocationTransactionFutures.left_trading_window.value)
+        return self.d(resourceId=LocationTransactionFutures.left_trading_window.value)
 
-    @staticmethod
-    def margin_mode(d):
+    def margin_mode(self):
         # 保证金模式 - 点击
-        return d(resourceId=LocationTransactionFutures.margin_mode.value)
+        return self.d(resourceId=LocationTransactionFutures.margin_mode.value)
 
-    @staticmethod
-    def margin_mode_dialog(d):
+    def margin_mode_dialog(self):
         # 保证金模式 - 弹窗
-        return d(resourceId=LocationTransactionFutures.margin_mode_dialog.value)
+        return self.d(resourceId=LocationTransactionFutures.margin_mode_dialog.value)
 
-    @staticmethod
-    def margin_mode_dialog_all(d):
+    def margin_mode_dialog_all(self):
         # 保证金模式 - 弹窗 - 全仓
-        return d(resourceId=LocationTransactionFutures.margin_mode_dialog_all.value)
+        return self.d(resourceId=LocationTransactionFutures.margin_mode_dialog_all.value)
 
-    @staticmethod
-    def margin_mode_dialog_slow(d):
+    def margin_mode_dialog_slow(self):
         # 保证金模式 - 弹窗 - 全仓
-        return d(resourceId=LocationTransactionFutures.margin_mode_dialog_slow.value)
+        return self.d(resourceId=LocationTransactionFutures.margin_mode_dialog_slow.value)
 
-    @staticmethod
-    def margin_mode_dialog_split(d):
+    def margin_mode_dialog_split(self):
         # 保证金模式 - 弹窗 - 全仓
-        return d(resourceId=LocationTransactionFutures.margin_mode_dialog_split.value)
+        return self.d(resourceId=LocationTransactionFutures.margin_mode_dialog_split.value)
 
-    @staticmethod
-    def margin_mode_dialog_confirm(d):
+    def margin_mode_dialog_confirm(self):
         # 保证金模式 - 弹窗 - 全仓
-        return d(resourceId=LocationTransactionFutures.margin_mode_dialog_confirm.value)
+        return self.d(resourceId=LocationTransactionFutures.margin_mode_dialog_confirm.value)
 
-    @staticmethod
-    def leverage_multiple(d):
+    def leverage_multiple(self):
         # 杠杆倍数
-        return d(resourceId=LocationTransactionFutures.leverage_multiple.value)
+        return self.d(resourceId=LocationTransactionFutures.leverage_multiple.value)
 
-    @staticmethod
-    def futures_calculator(d):
+    def leverage_multiple_input(self):
+        return self.d(resourceId=LocationTransactionFutures.leverage_multiple_input.value)
+
+    def leverage_multiple_confirm(self):
+        return self.d(resourceId=LocationTransactionFutures.leverage_multiple_confirm.value)
+
+    def futures_calculator(self):
         # 合约计算器
-        return d(resourceId=LocationTransactionFutures.futures_calculator.value)
+        return self.d(resourceId=LocationTransactionFutures.futures_calculator.value)
 
-    @staticmethod
-    def market_symbol(d, text=''):
+    def market_symbol(self, text=''):
         """
         行情的币对
-        :param d
         :param text:交易对名称
         """
-        return d(resourceId=LocationTransactionFutures.market_symbol.value, text=text)
+        return self.d(resourceId=LocationTransactionFutures.market_symbol.value, text=text)
 
 
 class PageTransactionFuturesFunction(PageTransactionFutures):
 
-    def change_pair(self, d, symbol: str):
+    def change_pair(self, symbol: str):
         """
-        :param d:
         :param symbol:
         :return:
         """
         # 如果已经打开就跳过
-        if not self.left_trading_window(d).exists():
+        if not self.left_trading_window().exists():
             with allure.step("点击打开交易对列表"):
-                self.switch_trading_pair(d).click()
+                self.switch_trading_pair().click()
+
         with allure.step("清空搜索输入框"):
-            if self.input_search_pairs(d).info['text'] != '搜索':
-                self.input_search_pairs(d).clear_text()
+            if self.input_search_pairs().info['text'] != '搜索':
+                self.input_search_pairs().clear_text()
         # 解析需要选择的交易区和交易对
         trading_area = symbol.split('_')[1]
         currency = symbol.split('_')[0]
         with allure.step("点击选择交易区"):
-            d(text='全部').click()
+            self.d(text='全部').click()
         with allure.step("搜索交易对"):
-            self.input_search_pairs(d).send_keys(currency)
+            self.input_search_pairs().send_keys(currency)
         with allure.step("点击选择交易对"):
-            self.market_symbol(d, symbol.upper().replace('_', '/')).click()
+            self.market_symbol(symbol.upper().replace('_', '/')).click()
+
+    def change_margin_mode(self, mode: int = 0):
+        """
+        切换保证金模式
+        :param mode: 1全部，2逐，3分仓
+        :return:
+        """
+        with allure.step("打开保证金模式弹窗"):
+            self.margin_mode().click()
+        with allure.step("切换模式"):
+            if mode == 0:
+                mode = random.randint(1, 3)
+            if mode == 1:
+                self.margin_mode_dialog_all().click()
+            elif mode == 2:
+                self.margin_mode_dialog_slow().click()
+            elif mode == 3:
+                self.margin_mode_dialog_split().click()
+            else:
+                raise ValueError('保证金类型错误，mode: 1全部，2逐，3分仓')
+        with allure.step("确认切换"):
+            self.margin_mode_dialog_confirm().click()
+
+    def change_leverage_multiple(self, value: int = 100):
+        with allure.step("打开杠杆倍数"):
+            self.leverage_multiple().click()
+        with allure.step("切换倍数"):
+            self.leverage_multiple_input().set_text(value)
+        with allure.step("确认倍数"):
+            self.leverage_multiple_confirm().click()
+
+
+if __name__ == '__main__':
+    from common.driver import MyDriver
+
+    PageTransactionFuturesFunction(MyDriver().get_driver()).change_margin_mode()

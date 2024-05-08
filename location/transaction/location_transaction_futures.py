@@ -29,8 +29,13 @@ class LocationTransactionFutures(Enum):
     margin_mode_dialog_split = 'com.superex.ex:id/tvMode3'
     # 保证金模式 - 弹窗 - 确认选择
     margin_mode_dialog_confirm = 'com.superex.ex:id/tvSure'
-    # 杠杆倍数
+    # 打开杠杆倍数
     leverage_multiple = 'com.superex.ex:id/ivLeverageChoose'
+    # 杠杆倍数 - 输入框
+    leverage_multiple_input ="com.superex.ex:id/etLeverage"
+    # 杠杆倍数 - 输入框
+    leverage_multiple_confirm = "com.superex.ex:id/tvSure"
+    # 开仓数量
     # 合约计算器
     futures_calculator = 'com.superex.ex:id/ivComputer'
 
