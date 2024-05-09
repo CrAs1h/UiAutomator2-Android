@@ -23,7 +23,7 @@ class TestTransactionSpot:
         message = d.toast.get_message()
         print(message)
 
-    @pytest.mark.index
+    @pytest.mark.spot
     @allure.feature("现货")
     @allure.description("现货交易")
     def test_spot(self, d):

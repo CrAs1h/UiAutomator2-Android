@@ -26,7 +26,7 @@ def d() -> Device:
     sleep(2)
     if PageIndex(d).index_ad_close().exists():
         PageIndex(d).index_ad_close().click()
-    # 检查登录状态：
+    # TODO 检查登录状态：
     PageIndex(d).tab_bar_assets().click()
     if PageAssets(d).normal_login().exists():
         PageAssets(d).normal_login().click()

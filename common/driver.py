@@ -10,6 +10,7 @@ from uiautomator2 import Device
 from common.log.log_decorator import INFO
 from config import config
 
+
 class MyDriver:
     @staticmethod
     def get_driver():
@@ -44,8 +45,15 @@ class MyDriver:
             # 向上滑动 解锁
             if driver.info['currentPackageName'] != config.package:
                 driver.swipe_ext('up')
-        # 启动APP
-        driver.app_start(config.package, use_monkey=True)
+        if driver.app_current()['package'] != config.package:
+            # 启动APP
+            driver.app_start(config.package, use_monkey=True)
+            # 如果APP 启动判断是否在主页，如果不在则重启
+        if driver.app_current()['activity'] != config.main_activity:
+            driver.app_stop(config.package)
+            sleep(0.5)
+            driver.app_start(config.package, use_monkey=True)
+            sleep(2)
         sleep(2)
         # 判断 APP 是否正常启动
         if driver.info['currentPackageName'] != config.package:

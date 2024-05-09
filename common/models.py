@@ -26,6 +26,7 @@ class Config(BaseModel):
     excel_report: bool
     devices: list
     package: Text
+    main_activity: Text
     username: Text
     password: Text
 

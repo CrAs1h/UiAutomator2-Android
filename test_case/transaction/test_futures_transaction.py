@@ -13,7 +13,7 @@ class TestTransactionFutures:
         # 成交额
         cls.number = 10
 
-    @pytest.mark.index
+    @pytest.mark.futures
     @allure.feature("合约")
     @allure.description("合约交易")
     def test_futures(self, d):

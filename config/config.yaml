@@ -3,6 +3,7 @@ env: test
 tester_name: tester
 excel_report: false
 package: com.superex.ex
+main_activity: com.aliex.ex.ui.main.MainActivity
 devices:
 #  mumu Ä£ÄâÆ÷
   - 127.0.0.1:7555

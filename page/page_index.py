@@ -1,10 +1,3 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-# @Author: linlvfei2008@126.com
-# @Date: 2024/3/13  15:54
-# @Describe:
-from time import sleep
-
 from location.location_index import LocationIndex
 from page.transaction.page_transaction_futures import PageTransactionFutures
 from common.object_map import ObjectMap
@@ -12,10 +5,10 @@ from common.object_map import ObjectMap
 
 class PageIndex(ObjectMap):
     def tab_bar_index(self):
-        return self.d(text=LocationIndex.tab_bar_index.value)
+        return self.d(resourceId=LocationIndex.tab_bar_index.value)
 
     def tab_bar_market(self):
-        return self.d(text=LocationIndex.tab_bar_market.value)
+        return self.d(resourceId=LocationIndex.tab_bar_market.value)
 
     def tab_bar_transaction(self):
         return self.d(resourceId=LocationIndex.tab_bar_transaction.value)
@@ -30,10 +23,10 @@ class PageIndex(ObjectMap):
         return self.d(resourceId=LocationIndex.tab_bar_transaction_futures.value)
 
     def tab_bar_finance(self):
-        return self.d(text=LocationIndex.tab_bar_finance.value)
+        return self.d(resourceId=LocationIndex.tab_bar_finance.value)
 
     def tab_bar_assets(self):
-        return self.d(resourceId=LocationIndex.tab_bar_assets.value[0], text=LocationIndex.tab_bar_assets.value[1])
+        return self.d(resourceId=LocationIndex.tab_bar_assets.value)
 
     def index_ad_content(self):
         return self.d(resourceId=LocationIndex.index_ad_content.value)
