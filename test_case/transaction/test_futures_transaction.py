@@ -1,11 +1,9 @@
-from time import sleep
-
 import allure
 import pytest
 
 from page.transaction.page_transaction_futures import PageTransactionFutures, PageTransactionFuturesFunction
 from page.page_index import PageIndexFunction
-
+from common.assert_utils import assert_toast
 
 
 class TestTransactionFutures:
@@ -27,3 +25,8 @@ class TestTransactionFutures:
             PageTransactionFuturesFunction(d).change_margin_mode()
         with allure.step("切换杠杆倍数"):
             PageTransactionFuturesFunction(d).change_leverage_multiple()
+        with allure.step("输入成交额"):
+            PageTransactionFutures(d).open_num().set_text(self.number)
+        with allure.step("开多"):
+            PageTransactionFutures(d).open_long().click()
+        assert_toast(d, '委拖失敗')

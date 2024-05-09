@@ -36,6 +36,11 @@ class LocationTransactionFutures(Enum):
     # 杠杆倍数 - 输入框
     leverage_multiple_confirm = "com.superex.ex:id/tvSure"
     # 开仓数量
+    open_num = 'com.superex.ex:id/etNum'
+    # 开多
+    open_long = 'com.superex.ex:id/llOperate1'
+    # 开空
+    open_empty = 'com.superex.ex:id/llOperate2'
     # 合约计算器
     futures_calculator = 'com.superex.ex:id/ivComputer'
 

@@ -62,6 +62,15 @@ class PageTransactionFutures(ObjectMap):
     def leverage_multiple_confirm(self):
         return self.d(resourceId=LocationTransactionFutures.leverage_multiple_confirm.value)
 
+    def open_num(self):
+        return self.d(resourceId=LocationTransactionFutures.open_num.value)
+
+    def open_long(self):
+        return self.d(resourceId=LocationTransactionFutures.open_long.value)
+
+    def open_empty(self):
+        return self.d(resourceId=LocationTransactionFutures.open_empty.value)
+
     def futures_calculator(self):
         # 合约计算器
         return self.d(resourceId=LocationTransactionFutures.futures_calculator.value)
@@ -132,5 +141,13 @@ class PageTransactionFuturesFunction(PageTransactionFutures):
 
 if __name__ == '__main__':
     from common.driver import MyDriver
+    #
+    # PageTransactionFuturesFunction(MyDriver().get_driver()).change_margin_mode()
 
-    PageTransactionFuturesFunction(MyDriver().get_driver()).change_margin_mode()
+
+    d = MyDriver().get_driver()
+    message = d.toast.get_message(wait_timeout=1)
+    print(message)
+    PageTransactionFutures(d).open_long().click()
+    message = d.toast.get_message(wait_timeout=1)
+    print(message)

@@ -84,3 +84,6 @@ if __name__ == '__main__':
 
     d = MyDriver().get_driver()
     PageTransactionSpotFunction(d).change_pair('eth_usdt')
+
+    message = d.toast.get_message()
+    print(message)

@@ -22,7 +22,7 @@ class LocationIndex(Enum):
     # 底部导航 - 金融
     tab_bar_finance = '金融'
     # 底部导航 - 资产
-    tab_bar_assets = '資産'
+    tab_bar_assets = ('com.superex.ex:id/navigation_bar_item_icon_container','資産')
 
     # 广告弹窗 - 内容
     index_ad_content = 'com.superex.ex:id/ivImg'

@@ -33,7 +33,7 @@ class PageIndex(ObjectMap):
         return self.d(text=LocationIndex.tab_bar_finance.value)
 
     def tab_bar_assets(self):
-        return self.d(text=LocationIndex.tab_bar_assets.value)
+        return self.d(resourceId=LocationIndex.tab_bar_assets.value[0], text=LocationIndex.tab_bar_assets.value[1])
 
     def index_ad_content(self):
         return self.d(resourceId=LocationIndex.index_ad_content.value)

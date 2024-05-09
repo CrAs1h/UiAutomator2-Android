@@ -3,6 +3,7 @@
 # @Author: linlvfei2008@126.com
 # @Date: 2024/4/2  15:48
 # @Describe:
+from time import sleep
 import pytest
 
 from common.driver import MyDriver
@@ -20,7 +21,9 @@ def d() -> Device:
     # TODO 关闭更新弹窗
     # if PageIndex(d).update_pop().exists():
     #     PageIndex(d).update_pop_later().click()
+
     # 关闭首页广告弹窗
+    sleep(2)
     if PageIndex(d).index_ad_close().exists():
         PageIndex(d).index_ad_close().click()
     # 检查登录状态：
