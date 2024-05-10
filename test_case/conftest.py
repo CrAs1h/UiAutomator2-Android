@@ -33,7 +33,6 @@ def d() -> Device:
         # 登录
         PageLoginFunction(d).login()
         raise ValueError('请先登录账号！')
-
     return d
 
 

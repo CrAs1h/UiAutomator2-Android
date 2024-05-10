@@ -43,3 +43,17 @@ class TestFinance:
             assert PageFinance(d).deposit_positions_list().count >= 1
         with allure.step("查看第一个活期理财持仓详情页面"):
             PageFinance(d).deposit_positions_list(index=0).click()
+
+        with allure.step("点击赎回按钮"):
+            PageFinance(d).deposit_positions_detail_redemption().click()
+        with allure.step("点击全部赎回"):
+            PageFinance(d).redemption_detail_all_btn().click()
+        with allure.step("同意协议"):
+            PageFinance(d).redemption_detail_agree().click()
+        with allure.step("提交"):
+            PageFinance(d).redemption_detail_confirm().click()
+        with allure.step("断言文案"):
+            text = PageFinance(d).redemption_result_info_text().get_text()
+            assert text == '贖回已確認'
+        with allure.step("去钱包页面"):
+            PageFinance(d).redemption_result_go_wallet().click()

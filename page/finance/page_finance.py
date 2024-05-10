@@ -58,10 +58,12 @@ class PageFinance(ObjectMap):
         return self.d(resourceId=LocationFinance.redemption_detail_confirm.value)
 
     def redemption_result_info_text(self):
-        return self.d(resourceId=LocationFinance.redemption_result_info_text.value)
+        return self.d(resourceId=LocationFinance.redemption_result_info_text.value[0],
+                      index=LocationFinance.redemption_result_info_text.value[1])
 
     def redemption_result_go_wallet(self):
-        return self.d(resourceId=LocationFinance.redemption_result_go_wallet.value)
+        return self.d(resourceId=LocationFinance.redemption_result_go_wallet.value[0],
+                      text=LocationFinance.redemption_result_go_wallet.value[1])
 
 
 class PageFinanceFunction(PageFinance):
@@ -73,5 +75,5 @@ if __name__ == '__main__':
 
     d = MyDriver().get_driver()
 
-    a = PageFinance(d).deposit_positions_list()
+    a = PageFinance(d).redemption_result_info_text().get_text()
     print(a)

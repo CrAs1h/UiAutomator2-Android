@@ -13,11 +13,7 @@ from config import config
 
 class MyDriver:
     @staticmethod
-    def get_driver():
-        """
-        驱动程序
-        :return:
-        """
+    def connect():
         INFO.logger.info('1. 请确认被测设备ADB连接正常；')
         INFO.logger.info('2. 请确认被测设备AXT服务连接正常；')
         INFO.logger.info('3. 请确认已经安装APP，并且登录相应的【测试】账号；')
@@ -35,6 +31,14 @@ class MyDriver:
         driver.settings['operation_delay'] = (0, 1)
         # 修改默认等待
         driver.settings['wait_timeout'] = 5
+        return driver
+
+    def get_driver(self):
+        """
+        驱动程序
+        :return:
+        """
+        driver = self.connect()
         # 获取设备当前信息
         # 如果当前是息屏状态需要启动屏幕
         if not driver.info['screenOn']:

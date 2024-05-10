@@ -40,6 +40,6 @@ class LocationFinance(Enum):
     redemption_detail_confirm = 'com.superex.ex:id/tvPurchase'
 
     # 赎回结果页面 - 信息
-    redemption_result_info_text = 'com.superex.ex:id/tvState'
+    redemption_result_info_text = ('com.superex.ex:id/tvState', 2)
     # 赎回结果页面 - 去钱包页面
-    redemption_result_go_wallet = 'com.superex.ex:id/tvRedemption'
+    redemption_result_go_wallet = ('com.superex.ex:id/tvRedemption', '去錢包頁面')
