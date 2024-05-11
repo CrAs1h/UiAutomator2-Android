@@ -40,6 +40,7 @@ def run():
             ErrorCaseExcel().write_case()
 
         # 程序运行之后，自动启动报告，如果不想启动报告，可注释这段代码
+        # os.system(f"allure serve ./report/tmp -h 0.0.0.0 -p 9991")
         os.system(f"allure serve ./report/tmp -h 127.0.0.1 -p 9991")
 
     except Exception:

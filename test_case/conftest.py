@@ -1,23 +1,21 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-# @Author: linlvfei2008@126.com
-# @Date: 2024/4/2  15:48
-# @Describe:
 from time import sleep
 import pytest
+from uiautomator2 import Device
 
+from common.report_add_img import add_img_2_report
 from common.driver import MyDriver
 from page.page_index import PageIndex
 from page.assets.page_assets import PageAssets
 from page.assets.page_login import PageLoginFunction
-from uiautomator2 import Device
+from config import config
 
 
 # 所有测试用例用一个driver
 @pytest.fixture(scope='session')
 def d() -> Device:
-    # global d
+    global d
     d = MyDriver().get_driver()
+
     # TODO 关闭更新弹窗
     # if PageIndex(d).update_pop().exists():
     #     PageIndex(d).update_pop_later().click()
@@ -46,17 +44,10 @@ def pytest_runtest_makereport(item, call):
 
     if report.when == "call":
         if report.failed:
-            pass
             # 失败了就截图
-            # add_img_2_report(get_driver, "失败截图", need_sleep=False)
-            # 更新失败用例个数
-            # Process().update_fail()
-            # 增加失败用例名称
-            # Process().insert_into_fail_testcase_names(report.description)
+            # pass
+            add_img_2_report(MyDriver().get_driver(), "失败截图", need_sleep=False)
         elif report.passed:
             pass
-        # 更新成功用例个数
-        # Process().update_success()
         else:
             pass
-        # process = Process().get_process()

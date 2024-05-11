@@ -1,7 +1,7 @@
 from location.location_index import LocationIndex
 from page.transaction.page_transaction_futures import PageTransactionFutures
 from common.object_map import ObjectMap
-
+from time import sleep
 
 class PageIndex(ObjectMap):
     def tab_bar_index(self):
@@ -75,6 +75,7 @@ class PageIndexFunction(PageIndex):
                 self.tab_bar_transaction_futures().click()
 
         # 跳过合约交易引导功能
+        sleep(2)
         if PageTransactionFutures(self.d).futures_trading_bootstrap_skip_button().exists():
             PageTransactionFutures(self.d).futures_trading_bootstrap_skip_button().click()
 

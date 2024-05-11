@@ -6,22 +6,28 @@
 from time import sleep
 
 import allure
+from uiautomator2 import Device
+
+from common.tools import get_project_path, sep, get_now_date_time_str
 
 
-def add_img_2_report(driver, step_name, need_sleep=True):
+def add_img_2_report(d: Device, step_name, need_sleep=True):
     """
     截图并插入allure报告
-    :param driver:
+    :param d:
     :param step_name:
     :param need_sleep:
     :return:
     """
+    name = 'SHOT_' + get_now_date_time_str() + ".PNG"
+    path = get_project_path() + '\\' + sep(["report", "files", name])
     if need_sleep:
         sleep(2)
-    allure.attach(
-        driver.get_screenshot_as_png(),
-        step_name + ".png",
-        allure.attachment_type.PNG
+    d.screenshot(path)
+    allure.attach.file(
+        source=path,
+        name=name,
+        attachment_type=allure.attachment_type.PNG
     )
 
 

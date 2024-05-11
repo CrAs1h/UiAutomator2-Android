@@ -66,8 +66,9 @@
 # 链接MUMU模拟器
 adb connect 127.0.0.1:7555
 # 启动UI调试工具
-appinspector
+uiauto.dev
 ```
 ## 参考文献及项目
 * [seleniumbase](https://seleniumbase.io/)
 * [u2](https://blog.csdn.net/qq_43540385/article/details/127243814)
+* [操作卡顿](https://blog.csdn.net/a1023182899/article/details/118420366?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522171539622816800185860809%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fall.%2522%257D&request_id=171539622816800185860809&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~first_rank_ecpm_v1~rank_v31_ecpm-1-118420366-null-null.142^v100^pc_search_result_base4&utm_term=%E5%8F%91%E9%80%81%E6%95%B0%E6%8D%AE%20localhost%20%E6%AF%94127.0.0.1&spm=1018.2226.3001.4187)

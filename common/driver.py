@@ -14,6 +14,7 @@ from config import config
 class MyDriver:
     @staticmethod
     def connect():
+
         INFO.logger.info('1. 请确认被测设备ADB连接正常；')
         INFO.logger.info('2. 请确认被测设备AXT服务连接正常；')
         INFO.logger.info('3. 请确认已经安装APP，并且登录相应的【测试】账号；')
@@ -21,6 +22,7 @@ class MyDriver:
         # 连接设备
         try:
             driver = u2.connect(config.devices[0])
+
         except RuntimeError:
             INFO.logger.error('连接设备超时，請确认设备ADB连接正常，使用 adb devices 查看当前连接设备')
             return

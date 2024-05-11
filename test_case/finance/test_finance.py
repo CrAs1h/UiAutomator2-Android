@@ -12,7 +12,7 @@ class TestFinance:
         # 成交额
         cls.number = 10
 
-    @pytest.mark.fincance
+    @pytest.mark.finance
     @allure.feature("理财")
     @allure.description("购买活期理财")
     def test_finance_buy(self, d):
