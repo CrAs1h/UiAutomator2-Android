@@ -7,3 +7,4 @@ venv
 __pycache__
 archived_reports
 latest_log
+/files/screenshot

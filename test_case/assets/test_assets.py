@@ -1,7 +1,10 @@
 import pytest
 
+from common.tools import get_project_path, sep, get_now_date_time_str
 from page.assets.page_assets import *
 from page.page_index import PageIndexFunction
+from pytest import skip
+from common.report_utils import screenshot
 
 
 class TestAssets:
@@ -22,11 +25,11 @@ class TestAssets:
             PageAssets(d).navigation_spot().click()
         with allure.step("查看P2P"):
             PageAssets(d).navigation_p2p().click()
+            screenshot('看一眼什么？？？')
         with allure.step("查看合约"):
             PageAssets(d).navigation_swap().click()
         with allure.step("查看理财"):
             PageAssets(d).navigation_finance().click()
         with allure.step("查看总览"):
             PageAssets(d).navigation_overview().click()
-        with allure.step("ERRORSDSDSDADS"):
-            assert 1==2
+            screenshot()

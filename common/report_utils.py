@@ -8,6 +8,7 @@ from time import sleep
 import allure
 from uiautomator2 import Device
 
+from common.driver import MyDriver
 from common.tools import get_project_path, sep, get_now_date_time_str
 
 
@@ -31,11 +32,16 @@ def add_img_2_report(d: Device, step_name, need_sleep=True):
     )
 
 
-def add_img_path_2_report(img_path, step_name):
+def screenshot(info: str = None):
     """
-    将图片插入Allure报告
-    :param img_path:图片路径
-    :param step_name:步骤名称
-    :return:
+    自动截图传到步骤中
     """
-    allure.attach.file(img_path, step_name, allure.attachment_type.PNG)
+    d = MyDriver().connect()
+    name = 'SHOT_' + get_now_date_time_str() + ".PNG"
+    path = get_project_path() + '\\' + sep(["report", "files", name])
+    d.screenshot(path)
+    # 插入描述
+    allure.attach(body=info, name=info)
+    # 插入图片
+    allure.attach.file(source=path, name=name, attachment_type=allure.attachment_type.PNG)
+    raise Warning('请人工核对测试步骤是否正确')

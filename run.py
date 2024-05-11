@@ -3,16 +3,29 @@ import os
 import traceback
 import pytest
 
-from common.allure.allure_report_data import AllureFileClean
 from common.log.log_control import INFO
 from common.allure.error_case_excel import ErrorCaseExcel
+from page.page_index import PageIndex
+from page.assets.page_assets import PageAssets
+from page.assets.page_login import PageLoginFunction
 from config import config
+from common.driver import MyDriver
 
 
 def run():
     # 从配置文件中获取项目名称
     try:
         INFO.logger.info('START')
+
+        # 基础信息检查
+        # 检查登录状态：
+        d = MyDriver().get_driver()
+        PageIndex(d).tab_bar_assets().click()
+        if PageAssets(d).normal_login().exists():
+            PageAssets(d).normal_login().click()
+            # 登录
+            PageLoginFunction(d).login()
+            raise ValueError('请先登录账号！')
 
         # 判断现有的测试用例，如果未生成测试代码，则自动生成
         # TestCaseAutomaticGeneration().get_case_automatic()
