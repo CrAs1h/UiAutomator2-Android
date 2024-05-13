@@ -2,7 +2,7 @@ from time import sleep
 import pytest
 from uiautomator2 import Device
 
-from common.report_utils import add_img_2_report
+from common.report_utils import add_report_img
 from common.driver import MyDriver
 
 
@@ -25,7 +25,7 @@ def pytest_runtest_makereport(item, call):
     if report.when == "call":
         if report.failed:
             # 失败了就截图
-            add_img_2_report(MyDriver().get_driver(), "失败截图", need_sleep=False)
+            add_report_img(MyDriver().get_driver(),  need_sleep=False)
         elif report.passed:
             print(item.function)
         elif report.skipped:

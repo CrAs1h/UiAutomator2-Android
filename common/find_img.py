@@ -1,13 +1,8 @@
-#! /usr/bin/python3
-# coding=utf-8
-# @Time: 2022/7/23 4:05 PM
-# @Author: william
-
 import aircv as ac
 import cv2
 
 from common.tools import get_project_path, sep, get_now_date_time_str
-from common.report_add_img import add_img_path_2_report
+from common.report_utils import add_report_img
 
 
 class FindImg:
@@ -35,7 +30,7 @@ class FindImg:
         diff_img_path = get_project_path() + sep(["img", "diff_img", get_now_date_time_str() + "-对比的图.png"],
                                                  add_sep_before=True)
         cv2.imencode(".png", img_src)[1].tofile(diff_img_path)
-        add_img_path_2_report(diff_img_path, "查找到的图")
+        add_report_img(diff_img_path, "查找到的图")
         return result["confidence"]
 
 
