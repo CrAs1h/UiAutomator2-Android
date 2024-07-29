@@ -1,4 +1,4 @@
-project_name: Selenium-web
+project_name: u2
 env: test
 tester_name: tester
 excel_report: false
@@ -11,5 +11,12 @@ devices:
 #  - 9p8p6979yxrwojlr
 # 公司的华为
 #  - NAB0220C17010773
+#  逍遥
+#  - 127.0.0.1:21503
+#  夜神
+#  - 127.0.0.1:62001
+#  逍遥
+#  - 127.0.0.1:(5555+n*2）
+
 username: test_engine_0001@gmail.com
 password: Aa123456
