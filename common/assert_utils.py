@@ -8,7 +8,9 @@ from cnocr import CnOcr
 from common.tools import get_project_path, sep, get_now_date_time_str
 from common.log.log_decorator import INFO
 
-
+"""
+已废弃，可以直接使用U2 的官方方法去实现断言
+"""
 def assert_toast(d, assert_data):
     # 文件名
     name = 'SHOT_' + get_now_date_time_str() + ".png"
